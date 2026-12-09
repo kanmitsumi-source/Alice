@@ -1,0 +1,220 @@
+:root {
+  --bg-top: #dce6f7;
+  --bg-bottom: #c9d6ee;
+  --ink: #1e2430;
+  --window-yellow: #fff3a1;
+  --window-bg: #ffffff;
+  --pill-bg: #ffffff;
+  --pill-shadow: #6e79b8;
+  --border-dark: #1b1f29;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 50% 20%, var(--bg-top), var(--bg-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 24px;
+}
+
+.page {
+  width: 100%;
+  max-width: 1240px;
+}
+
+/* Judul Atas: NEW ☆ E R A ☆ */
+.hero-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-bottom: 34px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.6rem, 3.2vw, 2.7rem);
+  letter-spacing: 0.28em;
+  color: #4e6597;
+}
+
+.hero-title .star {
+  font-weight: 500;
+  letter-spacing: 0;
+  font-size: 0.95em;
+  transform: translateY(-2px);
+}
+
+/* Grid 3 Kolom */
+.profiles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  align-items: start;
+}
+
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Avatar Lingkaran + Karakter */
+.avatar-wrap {
+  position: relative;
+  width: 156px;
+  height: 156px;
+  margin-bottom: -14px;
+  z-index: 2;
+}
+
+.avatar-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid rgba(30, 36, 48, 0.25);
+  background-color: #eef2fa;
+  display: block;
+}
+
+.character-badge {
+  position: absolute;
+  bottom: -4px;
+  width: 78px;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.15));
+}
+
+.char-blossom,
+.char-bubbles {
+  left: -24px;
+}
+
+.char-buttercup {
+  left: -22px;
+}
+
+/* Badge Nama */
+.name-pill {
+  position: relative;
+  z-index: 3;
+  background-color: var(--pill-bg);
+  border: 2px solid var(--border-dark);
+  border-radius: 999px;
+  padding: 4px 28px 6px;
+  box-shadow: 0 5px 0 var(--pill-shadow);
+  margin-bottom: 18px;
+}
+
+.name-pill span {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1.6rem, 2.3vw, 2.15rem);
+  line-height: 1.05;
+  color: #1c2230;
+}
+
+/* Kotak Window Retro */
+.window-box {
+  width: 100%;
+  background-color: var(--window-bg);
+  border: 2px solid var(--border-dark);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(34, 46, 77, 0.08);
+}
+
+.window-bar {
+  height: 36px;
+  background-color: var(--window-yellow);
+  border-bottom: 2px solid var(--border-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+}
+
+.win-circle {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--border-dark);
+  background: transparent;
+}
+
+.win-close {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--border-dark);
+}
+
+.window-body {
+  padding: 18px 20px 24px;
+}
+
+.bio {
+  font-size: clamp(1.02rem, 1.3vw, 1.22rem);
+  font-weight: 600;
+  line-height: 1.38;
+  color: #1b1f29;
+  margin-bottom: 16px;
+}
+
+.hobbies-title {
+  font-size: clamp(1.08rem, 1.35vw, 1.28rem);
+  font-weight: 700;
+  color: #1b1f29;
+  margin-bottom: 6px;
+}
+
+.hobbies-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hobbies-list li {
+  position: relative;
+  padding-left: 24px;
+  font-size: clamp(1.02rem, 1.28vw, 1.2rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.hobbies-list li::before {
+  content: "✿";
+  position: absolute;
+  left: 2px;
+  top: 0;
+  font-size: 0.95em;
+  color: #1b1f29;
+}
+
+/* Responsif untuk Tablet & HP */
+@media (max-width: 900px) {
+  .profiles-grid {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+    margin: 0 auto;
+    gap: 40px;
+  }
+
+  .hero-title {
+    gap: 12px;
+    letter-spacing: 0.16em;
+  }
+}
